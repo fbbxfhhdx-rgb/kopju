@@ -163,7 +163,9 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
 const toolsStoreKey = PageStorageKey<String>('tools');
 const profilesStoreKey = PageStorageKey<String>('profiles');
 
-const defaultPrimaryColor = 0xFFFFB7C5;
+const defaultPrimaryColor = 0xFF00E5FF;
+
+const defaultSubUrl = String.fromEnvironment('AIRPORT_SUB_URL');
 
 const maxLogsLength = 5000;
 const maxRequestsLength = 2000;
