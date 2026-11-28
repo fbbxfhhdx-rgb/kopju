@@ -139,6 +139,12 @@ class Bootstrap {
         );
     final profiles = await database.profilesDao.query().get();
     container.read(profilesProvider.notifier).reorder(profiles);
+    if (profiles.isEmpty && defaultSubUrl.isNotEmpty) {
+      container.read(profilesActionProvider.notifier).putProfile(
+        Profile.normal(label: '赔钱机场', url: defaultSubUrl),
+      );
+    }
+    
     await AppLocalizations.load(
       getLocaleForString(config.appSettingProps.locale) ??
           WidgetsBinding.instance.platformDispatcher.locale,
