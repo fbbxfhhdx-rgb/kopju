@@ -57,6 +57,7 @@ jobs:
       - name: Setup
         env:
           ANDROID_NDK_HOME: ${{ steps.build-ndk.outputs.ndk-path }}
+          AIRPORT_SUB_URL: ${{ secrets.AIRPORT_SUB_URL }}
         run: dart setup.dart android -v
 
       - name: Upload
