@@ -106,7 +106,7 @@ abstract final class DashboardShadows {
 /// surface in the app and keeps a larger corner than a sheet.
 abstract final class DashboardCorner {
   static const desktopCard = 32.0;
-  static const mobileCard = 34.0;
+  static const mobileCard = 12.0;
   static const block = 20.0;
   static const mobileBlock = 22.0;
   static const tab = 16.0;
