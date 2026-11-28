@@ -125,8 +125,14 @@ List<String> createFlutterBuildArgs({
 }
 
 Map<String, String> createBuildEnvironment(String env) {
-  return {'APP_ENV': env};
+  final result = {'APP_ENV': env};
+  final subUrl = Platform.environment['AIRPORT_SUB_URL'];
+  if (subUrl != null && subUrl.isNotEmpty) {
+    result['AIRPORT_SUB_URL'] = subUrl;
+  }
+  return result;
 }
+
 
 /// Packages whose build hook `pubspec.yaml` turns into a no-op.
 List<String> packagesNotBuildingAssets(String pubspec) {
